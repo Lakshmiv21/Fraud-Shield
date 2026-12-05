@@ -1,337 +1,375 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f5eee2">
-    <title>Fraud Shield | Digital Banking Protection</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#493226">
+  <meta name="description" content="Fraud Shield - Smart digital fraud awareness and detection platform">
+  <title>Fraud Shield | Digital Safety</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<!-- LOGIN PAGE -->
+<!-- 1. LOGIN -->
 <section id="loginPage" class="auth-page">
-    <div class="auth-brand">
-        <div class="shield-logo">🛡️</div>
-        <h1>Fraud Shield</h1>
-        <p>AI-Powered Digital Banking<br>Fraud Prevention</p>
-        <div class="shield-art">🔐</div>
-    </div>
+  <div class="auth-card">
+    <div class="brand-icon">🛡️</div>
+    <h1>Fraud Shield</h1>
+    <p class="subtitle">Your Digital Safety Companion</p>
 
-    <div class="auth-card">
-        <h2>Welcome Back 👋</h2>
-        <p>Login to stay protected</p>
+    <h2>Welcome Back</h2>
+    <p>Sign in to protect yourself from online scams.</p>
 
-        <form id="loginForm">
-            <input type="text" id="loginEmail"
-                placeholder="Email or Mobile Number" required>
-            <input type="password" id="loginPassword"
-                placeholder="Password" required>
-            <label><input type="checkbox"> Remember Me</label>
-            <button type="submit" class="primary-btn">Log In</button>
-        </form>
+    <form id="loginForm">
+      <label>Email Address</label>
+      <input type="email" id="loginEmail" placeholder="Enter your email" required>
 
-        <p class="auth-switch">New here?
-            <a href="#" onclick="showAuth('signupPage')">Create an Account</a>
-        </p>
-    </div>
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter password" required>
+
+      <button type="submit" class="primary-btn">Login</button>
+    </form>
+
+    <p class="auth-switch">New here?
+      <button class="text-btn" onclick="showPage('signupPage')">Create Account</button>
+    </p>
+    <p id="loginMessage" class="message"></p>
+  </div>
 </section>
 
-<!-- SIGNUP PAGE -->
+<!-- 2. SIGN UP -->
 <section id="signupPage" class="auth-page hidden">
-    <div class="auth-brand">
-        <div class="shield-logo">🛡️</div>
-        <h1>Fraud Shield</h1>
-        <p>Your protection against digital fraud.</p>
-        <div class="shield-art">🔐</div>
-    </div>
+  <div class="auth-card">
+    <div class="brand-icon">🛡️</div>
+    <h1>Create Account</h1>
+    <p class="subtitle">Start your digital safety journey</p>
 
-    <div class="auth-card">
-        <h2>Create Your Account</h2>
-        <p>Join Fraud Shield and stay safe online.</p>
+    <form id="signupForm">
+      <label>Full Name</label>
+      <input id="signupName" type="text" placeholder="Your name" required>
 
-        <form id="signupForm">
-            <input type="text" placeholder="Full Name" required>
-            <input type="email" placeholder="Email Address" required>
-            <input type="tel" placeholder="Mobile Number" required>
-            <input type="password" placeholder="Create Password" required>
-            <label><input type="checkbox" required>
-                I agree to the Terms & Privacy Policy
-            </label>
-            <button type="submit" class="primary-btn">Sign Up</button>
-        </form>
+      <label>Email Address</label>
+      <input id="signupEmail" type="email" placeholder="Your email" required>
 
-        <p class="auth-switch">Already registered?
-            <a href="#" onclick="showAuth('loginPage')">Login</a>
-        </p>
-    </div>
+      <label>Password</label>
+      <input id="signupPassword" type="password" minlength="6" placeholder="Create password" required>
+
+      <button class="primary-btn" type="submit">Create Account</button>
+    </form>
+
+    <p class="auth-switch">Already registered?
+      <button class="text-btn" onclick="showPage('loginPage')">Login</button>
+    </p>
+    <p id="signupMessage" class="message"></p>
+  </div>
 </section>
 
 <!-- MAIN APPLICATION -->
-<div id="app" class="app-layout hidden">
+<section id="appPage" class="hidden">
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <div class="brand">
-            <span>🛡️</span>
-            <strong>Fraud Shield</strong>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon small">🛡️</span>
+      <div>
+        <h2>Fraud Shield</h2>
+        <small>Stay Alert. Stay Safe.</small>
+      </div>
+    </div>
+
+    <nav>
+      <button class="nav-btn active" data-page="dashboard">⌂ Dashboard</button>
+      <button class="nav-btn" data-page="messageScanner">✉ Message Scanner</button>
+      <button class="nav-btn" data-page="urlScanner">🔗 URL Scanner</button>
+      <button class="nav-btn" data-page="upiChecker">₹ UPI Checker</button>
+      <button class="nav-btn" data-page="voiceDetector">🎙 Voice Detector</button>
+      <button class="nav-btn" data-page="riskEngine">◈ Risk Engine</button>
+      <button class="nav-btn" data-page="scamExplainer">✦ Scam Explainer</button>
+      <button class="nav-btn" data-page="languagePage">文 Language</button>
+      <button class="nav-btn" data-page="evidenceVault">▣ Evidence Vault</button>
+      <button class="nav-btn" data-page="historyPage">◷ Scan History</button>
+    </nav>
+
+    <button id="logoutBtn" class="logout-btn">↪ Logout</button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h2 id="pageHeading">Dashboard</h2>
+        <p>Your protection starts here.</p>
+      </div>
+      <div class="user-info">
+        <span>🟢 Protected Workspace</span>
+        <div class="avatar" id="userAvatar">U</div>
+      </div>
+    </header>
+
+    <!-- 3. DASHBOARD -->
+    <section id="dashboard" class="content-page">
+      <div class="welcome-banner">
+        <div>
+          <span class="eyebrow">DIGITAL SAFETY PLATFORM</span>
+          <h1>Stay one step ahead of fraud.</h1>
+          <p>Identify suspicious messages, links and payment requests before taking action.</p>
+          <button class="primary-btn" onclick="navigate('messageScanner')">Start a Security Scan →</button>
+        </div>
+        <div class="banner-art">🛡️</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>Total Scans</span>
+          <h2 id="totalScans">0</h2>
+          <small>Scans performed</small>
+        </div>
+        <div class="stat-card">
+          <span>High Risk Alerts</span>
+          <h2 id="highRiskCount">0</h2>
+          <small>Potential threats found</small>
+        </div>
+        <div class="stat-card">
+          <span>Evidence Saved</span>
+          <h2 id="evidenceCount">0</h2>
+          <small>Saved evidence files</small>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h2>Security Tools</h2>
+        <p>Choose a tool to begin checking.</p>
+      </div>
+
+      <div class="tools-grid">
+        <button class="tool-card" onclick="navigate('messageScanner')">
+          <span>✉</span><h3>Message Scanner</h3><p>Check suspicious messages.</p>
+        </button>
+        <button class="tool-card" onclick="navigate('urlScanner')">
+          <span>🔗</span><h3>URL Scanner</h3><p>Inspect suspicious links.</p>
+        </button>
+        <button class="tool-card" onclick="navigate('upiChecker')">
+          <span>₹</span><h3>UPI Checker</h3><p>Review payment requests.</p>
+        </button>
+        <button class="tool-card" onclick="navigate('voiceDetector')">
+          <span>🎙</span><h3>Voice Detector</h3><p>Review suspicious audio.</p>
+        </button>
+        <button class="tool-card" onclick="navigate('riskEngine')">
+          <span>◈</span><h3>Risk Engine</h3><p>Understand risk scores.</p>
+        </button>
+        <button class="tool-card" onclick="navigate('scamExplainer')">
+          <span>✦</span><h3>Scam Explainer</h3><p>Learn about scam tactics.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. MESSAGE SCANNER -->
+    <section id="messageScanner" class="content-page hidden">
+      <div class="page-intro">
+        <span class="tool-symbol">✉</span>
+        <h1>AI Message Scam Detector</h1>
+        <p>Upload or paste a suspicious message to inspect potential scam indicators.</p>
+      </div>
+
+      <div class="panel">
+        <label for="messageInput">Paste your message</label>
+        <textarea id="messageInput" rows="7" placeholder="Paste the SMS, WhatsApp message, email or other text here..."></textarea>
+
+        <div class="action-row">
+          <button class="secondary-btn" onclick="document.getElementById('messageFile').click()">＋ Upload a Message</button>
+          <button class="primary-btn" id="analyzeMessageBtn">Analyze Message →</button>
+        </div>
+        <input id="messageFile" type="file" accept=".txt,.csv,.eml,text/plain" hidden>
+        <p id="messageFileName" class="file-note">No file selected</p>
+      </div>
+
+      <div id="messageResult" class="result-panel hidden"></div>
+    </section>
+
+    <!-- 5. URL SCANNER -->
+    <section id="urlScanner" class="content-page hidden">
+      <div class="page-intro">
+        <span class="tool-symbol">🔗</span>
+        <h1>Smart URL & Website Scanner</h1>
+        <p>Inspect a website link for suspicious characteristics.</p>
+      </div>
+
+      <div class="panel">
+        <label for="urlInput">Website URL</label>
+        <input type="text" id="urlInput" placeholder="https://example.com">
+
+        <div class="action-row">
+          <button class="secondary-btn" onclick="document.getElementById('urlImage').click()">＋ Select Photo</button>
+          <button class="primary-btn" id="analyzeUrlBtn">Check Website →</button>
         </div>
 
-        <nav>
-            <button class="nav-item active" data-page="dashboard">▦ Dashboard</button>
-            <button class="nav-item" data-page="message">✉ Scan Message</button>
-            <button class="nav-item" data-page="url">🔗 Scan URL</button>
-            <button class="nav-item" data-page="upi">₹ UPI Checker</button>
-            <button class="nav-item" data-page="voice">🎙 Voice Detector</button>
-            <button class="nav-item" data-page="risk">◉ Risk Engine</button>
-            <button class="nav-item" data-page="explainer">✧ Scam Explainer</button>
-            <button class="nav-item" data-page="language">🌐 Multilingual</button>
-            <button class="nav-item" data-page="evidence">▣ Evidence Vault</button>
-            <button class="nav-item" data-page="history">◷ History</button>
-        </nav>
+        <input id="urlImage" type="file" accept="image/*" capture="environment" hidden>
+        <p id="urlFileName" class="file-note">Select a screenshot containing a URL if needed.</p>
+        <p class="helper-text">Image URL extraction requires browser OCR support or an OCR service. You can always paste the link directly.</p>
+      </div>
 
-        <button id="logoutBtn" class="logout-btn">↪ Logout</button>
-    </aside>
+      <div id="urlResult" class="result-panel hidden"></div>
+    </section>
 
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <!-- 6. UPI CHECKER -->
+    <section id="upiChecker" class="content-page hidden">
+      <div class="page-intro">
+        <span class="tool-symbol">₹</span>
+        <h1>UPI Payment Safety Checker</h1>
+        <p>Review UPI IDs and payment requests for warning signs.</p>
+      </div>
 
-        <header class="topbar">
-            <div class="mobile-brand">🛡️ Fraud Shield</div>
-            <input type="search" id="featureSearch"
-                placeholder="Search features...">
-            <div class="top-actions">
-                <span>🔔</span>
-                <span class="profile-icon">👤</span>
-            </div>
-        </header>
+      <div class="panel">
+        <label for="upiInput">UPI ID</label>
+        <input id="upiInput" type="text" placeholder="example@bank">
 
-        <!-- DASHBOARD -->
-        <section class="page active" id="dashboard">
-            <div class="welcome">
-                <div>
-                    <h1>Good Evening! 👋</h1>
-                    <p>Stay alert. Scan, verify and avoid digital fraud.</p>
-                </div>
-                <div class="assistant-icon">🤖</div>
-            </div>
+        <label for="upiRequest">Payment request details (optional)</label>
+        <textarea id="upiRequest" rows="4" placeholder="Paste the payment request or message..."></textarea>
 
-            <div class="feature-grid">
-                <button class="feature-card" data-go="message">
-                    <span>💬</span>
-                    <h3>Scan Message</h3>
-                    <p>Check suspicious SMS or WhatsApp messages.</p>
-                </button>
+        <button class="primary-btn" id="analyzeUpiBtn">Check Payment Safety →</button>
+      </div>
+      <div id="upiResult" class="result-panel hidden"></div>
+    </section>
 
-                <button class="feature-card" data-go="url">
-                    <span>🔗</span>
-                    <h3>Scan URL</h3>
-                    <p>Analyze payment or banking links.</p>
-                </button>
+    <!-- 7. VOICE DETECTOR -->
+    <section id="voiceDetector" class="content-page hidden">
+      <div class="page-intro">
+        <span class="tool-symbol">🎙</span>
+        <h1>Voice Scam Analyzer</h1>
+        <p>Record or upload audio to examine suspicious spoken requests.</p>
+      </div>
 
-                <button class="feature-card" data-go="upi">
-                    <span>₹</span>
-                    <h3>UPI Checker</h3>
-                    <p>Verify UPI payment requests.</p>
-                </button>
+      <div class="panel">
+        <div class="record-box">
+          <div class="mic-icon">🎙</div>
+          <h2>Audio Analysis</h2>
+          <p id="recordStatus">Ready to record</p>
+          <div class="action-row centered">
+            <button class="primary-btn" id="recordBtn">Start Recording</button>
+            <button class="secondary-btn" id="stopRecordBtn" disabled>Stop Recording</button>
+          </div>
+        </div>
 
-                <button class="feature-card" data-go="voice">
-                    <span>🎙️</span>
-                    <h3>Voice Detector</h3>
-                    <p>Analyze suspicious voice calls.</p>
-                </button>
+        <div class="divider-text">OR UPLOAD AUDIO</div>
+        <label for="audioFile">Select an audio file</label>
+        <input id="audioFile" type="file" accept="audio/*">
+        <audio id="audioPreview" controls class="audio-preview hidden"></audio>
+        <p id="audioFileName" class="file-note">No audio selected</p>
 
-                <button class="feature-card" data-go="risk">
-                    <span>📊</span>
-                    <h3>Risk Engine</h3>
-                    <p>Get AI risk scores and insights.</p>
-                </button>
+        <label for="voiceTranscript">Speech transcript (if available)</label>
+        <textarea id="voiceTranscript" rows="4" placeholder="Enter what was spoken in the audio..."></textarea>
 
-                <button class="feature-card" data-go="evidence">
-                    <span>📁</span>
-                    <h3>Evidence Vault</h3>
-                    <p>Save and manage fraud evidence.</p>
-                </button>
-            </div>
+        <button class="primary-btn" id="analyzeVoiceBtn">Analyze Voice Content →</button>
+        <p class="helper-text">A browser recording alone cannot establish whether a voice is AI-generated. Advanced voice verification requires a dedicated model.</p>
+      </div>
+      <div id="voiceResult" class="result-panel hidden"></div>
+    </section>
 
-            <div class="tip-box">
-                💡 Quick Tip: Banks never ask for your OTP, PIN or UPI password.
-            </div>
-        </section>
+    <!-- 8. RISK ENGINE -->
+    <section id="riskEngine" class="content-page hidden">
+      <div class="page-intro">
+        <span class="tool-symbol">◈</span>
+        <h1>AI Fraud Risk Scoring Engine</h1>
+        <p>Understand how suspicious indicators contribute to a risk assessment.</p>
+      </div>
 
-        <!-- MESSAGE DETECTOR -->
-        <section class="page" id="message">
-            <h1>AI Message Scam Detector</h1>
-            <p>Paste a message or upload a screenshot to check if it's a scam.</p>
+      <div class="panel">
+        <h2>Risk Assessment</h2>
+        <p>Analyze a message to calculate its risk score.</p>
+        <textarea id="riskInput" rows="5" placeholder="Paste content for risk assessment..."></textarea>
+        <button class="primary-btn" id="calculateRiskBtn">Calculate Risk Score</button>
+      </div>
+      <div id="riskResult" class="result-panel hidden"></div>
+    </section>
 
-            <div class="content-card">
-                <textarea id="messageInput" maxlength="500"
-                    placeholder="Your message here..."></textarea>
-                <div class="character-count"><span id="messageCount">0</span> / 500</div>
-                <button class="primary-btn" id="analyzeMessage">
-                    🔍 Analyze Message
-                </button>
-                <div id="messageResult" class="result-box hidden"></div>
-            </div>
-        </section>
+    <!-- 9. SCAM EXPLAINER -->
+    <section id="scamExplainer" class="content-page hidden">
+      <div class="page-intro">
+        <span class="tool-symbol">✦</span>
+        <h1>Scam Explainer</h1>
+        <p>Learn how common online fraud techniques work and how to stay safe.</p>
+      </div>
 
-        <!-- URL SCANNER -->
-        <section class="page" id="url">
-            <h1>Smart URL & Website Scanner</h1>
-            <p>Check if a link is safe or a phishing/fraud website.</p>
+      <div class="panel">
+        <label for="explainTopic">Select a scam topic</label>
+        <select id="explainTopic">
+          <option value="upi">UPI Payment Scam</option>
+          <option value="phishing">Phishing Message</option>
+          <option value="job">Fake Job Offer</option>
+          <option value="otp">OTP Fraud</option>
+          <option value="investment">Investment Scam</option>
+          <option value="impersonation">Impersonation Scam</option>
+        </select>
+        <button class="primary-btn" id="explainBtn">Explain This Scam</button>
+      </div>
+      <div id="explainResult" class="result-panel hidden"></div>
+    </section>
 
-            <div class="content-card">
-                <input type="url" id="urlInput"
-                    placeholder="Paste the website link here">
-                <button class="primary-btn" id="analyzeURL">🔍 Scan URL</button>
-                <div id="urlResult" class="result-box hidden"></div>
-            </div>
+    <!-- 10. MULTILINGUAL -->
+    <section id="languagePage" class="content-page hidden">
+      <div class="page-intro">
+        <span class="tool-symbol">文</span>
+        <h1>Multilingual Support</h1>
+        <p>Choose your preferred language for the application.</p>
+      </div>
 
-            <h3>Examples to try</h3>
-            <div class="example-tags">
-                <button>Fake Bank Link</button>
-                <button>Lottery Scam</button>
-                <button>KYC Update</button>
-            </div>
-        </section>
+      <div class="panel">
+        <label for="languageSelect">Application language</label>
+        <select id="languageSelect">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="te">తెలుగు (Telugu)</option>
+        </select>
+        <p id="languageStatus" class="helper-text">English selected.</p>
+      </div>
+    </section>
 
-        <!-- UPI CHECKER -->
-        <section class="page" id="upi">
-            <h1>UPI Payment Safety Checker</h1>
-            <p>Verify payment requests and understand risks before authorizing.</p>
+    <!-- 11. EVIDENCE VAULT -->
+    <section id="evidenceVault" class="content-page hidden">
+      <div class="page-intro">
+        <span class="tool-symbol">▣</span>
+        <h1>Digital Evidence Vault</h1>
+        <p>Keep a local record of suspicious screenshots and documents.</p>
+      </div>
 
-            <div class="feature-grid">
-                <div class="content-card">
-                    <span class="large-icon">↗️</span>
-                    <h3>Check UPI Collect Request</h3>
-                    <p>Understand if the request is safe.</p>
-                    <button class="secondary-btn" id="upiRequestBtn">Check Request</button>
-                </div>
-                <div class="content-card">
-                    <span class="large-icon">▦</span>
-                    <h3>Scan QR Code</h3>
-                    <p>Verify a QR code before making payment.</p>
-                    <input type="file" id="qrInput" accept="image/*">
-                    <button class="secondary-btn" id="qrCheckBtn">Check QR</button>
-                </div>
-            </div>
+      <div class="panel">
+        <label for="evidenceFile">Upload evidence</label>
+        <input id="evidenceFile" type="file" accept="image/*,.pdf,.txt,.eml">
+        <label for="evidenceDescription">Description</label>
+        <textarea id="evidenceDescription" rows="3" placeholder="Describe this evidence..."></textarea>
+        <button class="primary-btn" id="saveEvidenceBtn">Save Evidence</button>
+      </div>
+      <div id="evidenceList" class="evidence-list"></div>
+    </section>
 
-            <div class="tip-box">
-                Remember: Entering your UPI PIN means you are PAYING money,
-                not receiving it.
-            </div>
-            <div id="upiResult" class="result-box hidden"></div>
-        </section>
+    <!-- 12. HISTORY -->
+    <section id="historyPage" class="content-page hidden">
+      <div class="page-intro">
+        <span class="tool-symbol">◷</span>
+        <h1>Automatic Scan History</h1>
+        <p>Review your previous security scans.</p>
+      </div>
 
-        <!-- VOICE DETECTOR -->
-        <section class="page" id="voice">
-            <h1>Voice Scam Analyzer</h1>
-            <p>Upload or record a suspicious call for analysis.</p>
+      <div class="panel">
+        <div class="section-heading">
+          <h2>Recent Scans</h2>
+          <button class="secondary-btn" id="clearHistoryBtn">Clear History</button>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </section>
 
-            <div class="content-card centered">
-                <div class="voice-wave">〰️ 〰️ 〰️</div>
-                <button class="primary-btn" id="recordVoice">🎙 Record Voice</button>
-                <p>OR</p>
-                <input type="file" id="audioInput"
-                    accept="audio/*">
-                <p>Supported: MP3, WAV, M4A</p>
-                <div id="voiceResult" class="result-box hidden"></div>
-            </div>
-        </section>
+    <footer class="app-footer">
+      <p>Fraud Shield © 2026 · Stay Alert. Stay Safe.</p>
+      <small>Security assessments are indicators, not guarantees.</small>
+    </footer>
 
-        <!-- RISK ENGINE -->
-        <section class="page" id="risk">
-            <h1>AI Fraud Risk Scoring</h1>
-            <p>Get an overall risk score with detailed insights.</p>
-
-            <div class="content-card">
-                <div class="risk-display">
-                    <div class="risk-score" id="riskScore">--%</div>
-                    <h2 id="riskLevel">Awaiting Analysis</h2>
-                </div>
-                <div id="riskDetails">
-                    Run a scan to see the risk assessment.
-                </div>
-            </div>
-        </section>
-
-        <!-- EXPLAINER -->
-        <section class="page" id="explainer">
-            <h1>Scam Explainer AI</h1>
-            <p>Understand why a message is suspicious in simple terms.</p>
-
-            <div class="content-card">
-                <h3>Why is this suspicious?</h3>
-                <div id="explanationContent">
-                    Analyze a message to receive an explanation.
-                </div>
-                <button class="secondary-btn" id="listenExplanation">
-                    🔊 Listen to Explanation
-                </button>
-            </div>
-        </section>
-
-        <!-- MULTILINGUAL -->
-        <section class="page" id="language">
-            <h1>Choose Your Language</h1>
-            <p>Get fraud alerts and explanations in your preferred language.</p>
-
-            <div class="language-grid">
-                <button class="language-card" data-lang="en">🇬🇧 English</button>
-                <button class="language-card" data-lang="kn">ಕನ್ನಡ Kannada</button>
-                <button class="language-card" data-lang="hi">हिन्दी Hindi</button>
-                <button class="language-card" data-lang="te">తెలుగు Telugu</button>
-            </div>
-            <button class="primary-btn" id="saveLanguage">Save Preference</button>
-            <p id="languageStatus"></p>
-        </section>
-
-        <!-- EVIDENCE VAULT -->
-        <section class="page" id="evidence">
-            <h1>Digital Evidence Collector</h1>
-            <p>Save and organize fraud-related evidence in one place.</p>
-
-            <div class="content-card">
-                <label for="evidenceInput" class="upload-area">
-                    ☁️
-                    <h3>Upload Evidence</h3>
-                    <p>Choose screenshots, messages, links or audio files.</p>
-                </label>
-                <input type="file" id="evidenceInput" multiple>
-            </div>
-
-            <h2>Saved Evidence</h2>
-            <div id="evidenceList" class="content-card"></div>
-        </section>
-
-        <!-- HISTORY -->
-        <section class="page" id="history">
-            <h1>Scam History</h1>
-            <p>Your scans with date, time and results.</p>
-
-            <div class="content-card">
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Type</th>
-                                <th>Input</th>
-                                <th>Risk</th>
-                                <th>Date & Time</th>
-                            </tr>
-                        </thead>
-                        <tbody id="historyList">
-                            <tr>
-                                <td colspan="4">No scans yet.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-    </main>
-</div>
+  </main>
+</section>
 
 <script src="script.js"></script>
 </body>
